@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You & Me → 2027 ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at bottom, #1e1b4b 0%, #020617 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 0 50px rgba(236, 72, 153, 0.2);
+      display: none;
+      opacity: 0;
+      animation: fadeSlide 0.8s ease forwards;
+    }
+
+    .card.active {
+      display: block !important;
+      opacity: 1 !important;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(25px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, #fde047, #f97316, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.lead {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Step 1: Journey Track */
+    .journey-track {
+      position: relative;
+      width: 100%;
+      height: 60px;
+      margin: 2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .track-line {
+      position: absolute;
+      left: 35px;
+      right: 35px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    .track-progress {
+      position: absolute;
+      left: 35px;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #ec4899);
+      border-radius: 2px;
+      z-index: 2;
+      transition: width 2.2s ease-in-out;
+    }
+
+    .year-node {
+      position: relative;
+      z-index: 3;
+      background: #0f172a;
+      border: 2px solid #fde047;
+      color: #fde047;
+      font-weight: bold;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .traveler {
+      position: absolute;
+      left: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.8rem;
+      z-index: 4;
+      transition: left 2.2s ease-in-out;
+    }
+
+    /* Step 2: Wishes Grid */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .wish-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.25);
+      border-radius: 16px;
+      padding: 1.2rem;
+      text-align: left;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .wish-box:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .wish-box .emoji {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .wish-box h3 {
+      font-size: 1.05rem;
+      color: #fde047;
+      margin-bottom: 0.3rem;
+    }
+
+    .wish-box p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Step 3: Thank You Letter */
+    .letter-paper {
+      background: rgba(255, 251, 235, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 16px;
+      padding: 1.8rem;
+      text-align: left;
+      margin: 1.5rem 0 2rem;
+      line-height: 1.8;
+      color: #fef3c7;
+      font-size: 1.02rem;
+    }
+
+    .letter-paper p {
+      margin-bottom: 1rem;
+    }
+
+    .letter-paper .signature {
+      text-align: right;
+      font-weight: bold;
+      color: #f472b6;
+      font-size: 1.1rem;
+      margin-top: 1.2rem;
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    button {
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.05rem;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px rgba(236, 72, 153, 0.45);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 28px rgba(236, 72, 153, 0.7);
+    }
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+      margin-left: 0.5rem;
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 1.9rem; }
+      .card { padding: 1.8rem 1.25rem; }
+      .letter-paper { padding: 1.25rem; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworks"></canvas>
+
+  <!-- STEP 1: You & Me Travel Toward 2027 -->
+  <section class="card active" id="step-1">
+    <h1>You & Me Toward 2027 ✨</h1>
+    <p class="lead">
+      Another year behind us, and a whole new chapter waiting ahead. Let’s take this little journey into 2027 together.
+    </p>
+
+    <div class="journey-track">
+      <div class="year-node">2026</div>
+      <div class="track-line"></div>
+      <div class="track-progress" id="progress-bar"></div>
+      <div class="traveler" id="traveler">🚀</div>
+      <div class="year-node">2027</div>
+    </div>
+
+    <button id="start-btn" onclick="startJourney()">Start Our Journey →</button>
+  </section>
+
+  <!-- STEP 2: So Many Wishes for 2027 -->
+  <section class="card" id="step-2">
+    <h1>My Wishes for You in 2027 🎆</h1>
+    <p class="lead">Here is everything I’m hoping this new year brings into your life:</p>
+
+    <div class="wishes-grid">
+      <div class="wish-box">
+        <span class="emoji">🌟</span>
+        <h3>Endless Happiness</h3>
+        <p>May your days be filled with genuine smiles, light moments, and reasons to celebrate.</p>
+      </div>
+      <div class="wish-box">
+        <span class="emoji">🤍</span>
+        <h3>Peace & Calm</h3>
+        <p>May you always find calm in the middle of busy days and feel safe being completely yourself.</p>
+      </div>
+      <div class="wish-box">
+        <span class="emoji">🚀</span>
+        <h3>Big Wins & Growth</h3>
+        <p>May every goal you work toward in 2027 turn into something you’re truly proud of.</p>
+      </div>
+      <div class="wish-box">
+        <span class="emoji">🌸</span>
+        <h3>Good Health & Warmth</h3>
+        <p>Wishing you strength, energy, good health, and people who always appreciate your heart.</p>
+      </div>
+      <div class="wish-box">
+        <span class="emoji">🎶</span>
+        <h3>Beautiful Memories</h3>
+        <p>More late-night laughs, favorite songs on repeat, and moments we’ll remember forever.</p>
+      </div>
+      <div class="wish-box">
+        <span class="emoji">✨</span>
+        <h3>Us in 2027</h3>
+        <p>And above all, more time, more adventures, and more memories traveling through life side by side.</p>
+      </div>
+    </div>
+
+    <button onclick="goToStep(3)">Read My Thank You Letter 💌</button>
+  </section>
+
+  <!-- STEP 3: Thank You Letter -->
+  <section class="card" id="step-3">
+    <h1>Thank You for 2026 💖</h1>
+
+    <div class="letter-paper">
+      <p>Dear You,</p>
+      <p>
+        Before we step fully into 2027, I just wanted to pause and say <strong>thank you</strong>.
+        Thank you for being there through the highs, the lows, the random conversations, and all the little moments in between.
+      </p>
+      <p>
+        Thank you for your patience, your kindness, and the way you make even ordinary days feel a little brighter just by being part of them.
+        Looking back at 2026, so many of my favorite memories have you in them.
+      </p>
+      <p>
+        No matter what 2027 brings, I’m really grateful to be walking into it with you.
+        Happy New Year! 🥂
+      </p>
+      <p class="signature">— Always grateful, Me ✨</p>
+    </div>
+
+    <button onclick="celebrateMore()">Launch Fireworks 🎆</button>
+    <button class="secondary" onclick="goToStep(1)">Replay</button>
+  </section>
+
+  <script>
+    // --- Step Navigation ---
+    function startJourney() {
+      const btn = document.getElementById("start-btn");
+      btn.disabled = true;
+      btn.innerText = "Traveling to 2027... ✨";
+
+      const traveler = document.getElementById("traveler");
+      const progress = document.getElementById("progress-bar");
+
+      progress.style.width = "calc(100% - 75px)";
+      traveler.style.left = "calc(100% - 65px)";
+
+      setTimeout(() => {
+        goToStep(2);
+        celebrateMore();
+        btn.disabled = false;
+        btn.innerText = "Start Our Journey →";
+        progress.style.width = "0%";
+        traveler.style.left = "30px";
+      }, 2400);
+    }
+
+    function goToStep(stepNumber) {
+      document.querySelectorAll(".card").forEach(card => card.classList.remove("active"));
+      document.getElementById(`step-${stepNumber}`).classList.add("active");
+      if (stepNumber === 3) {
+        celebrateMore();
+      }
+    }
+
+    // --- Fireworks & Stars Canvas ---
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles = [];
+    const colors = ["#fde047", "#f97316", "#ec4899", "#38bdf8", "#c084fc", "#4ade80"];
+
+    function createFirework(x, y) {
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4 + 1.2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          radius: Math.random() * 2.4 + 1
+        });
+      }
+    }
+
+    function celebrateMore() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          createFirework(
+            Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+            Math.random() * canvas.height * 0.45 + canvas.height * 0.08
+          );
+        }, i * 240);
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(2, 6, 23, 0.22)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.alpha -= 0.014;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    setInterval(() => {
+      createFirework(
+        Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+        Math.random() * canvas.height * 0.5 + canvas.height * 0.1
+      );
+    }, 1400);
+
+    animate();
+  </script>
+</body>
+</html>
